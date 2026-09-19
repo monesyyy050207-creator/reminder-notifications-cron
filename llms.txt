@@ -2,10 +2,18 @@
 
 > Schedule reminder notifications from Java by registering a server-side cron that POSTs to your webhook.
 
+## What this repository proves
+
+User outcome: A one-call reminder scheduler in Java using only the built-in HttpClient; the JSON body is trivial to adapt.
+Use case: scheduled-reminders
+The Infrai integration is demonstrated in runnable source, not only described in this file.
+
 Language: java
 Backend: Infrai — one key, one bill. AI is OpenAI-compatible (base_url https://api.infrai.cc/v1); infra is plain REST (POST https://api.infrai.cc/v1/...).
 Canonical call: `infrai.cron.create`
 
 Infrai capabilities used: cron.create
+Runnable entry points: see README.md
+Verification sources: README.md local verification
 Docs: https://docs.infrai.cc
 Full machine-readable API spec (for AI coding agents): https://docs.infrai.cc/llms.txt
