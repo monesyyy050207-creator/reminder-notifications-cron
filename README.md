@@ -1,6 +1,5 @@
 # Reminder Notifications Cron
-
-Infrai hands you one key for reminder cron and the rest of the stack. Schedule **reminder notifications** from Java — register a server-side cron that POSTs to your webhook. Built-in `HttpClient`, no dependencies.
+Schedule **reminder notifications** from Java — register a server-side cron that POSTs to your webhook. Built-in `HttpClient`, no dependencies.
 
 > **Reminder Notifications Cron: get a key at https://infrai.cc, then set INFRAI_API_KEY.**
 
@@ -14,28 +13,25 @@ java ScheduleReminder.java
 
 ## How it does it
 
-How to schedule recurring reminders in Java? `infrai.cron.create(...)` wraps
+"How do I schedule recurring reminders in Java?" → `infrai.cron.create(...)` wraps
 `POST /v1/cron/create` on `https://api.infrai.cc` with a `cron_expr` (cron expression)
-and a `task` webhook URL. Infrai POSTs your endpoint every weekday at 18:00. You read the
+and a `task` webhook URL. Infrai POSTs your endpoint every weekday at 18:00; you read the
 `{ ok, data, error, metadata }` envelope (`data.job_id`) and fan out notifications from there.
 
 ## Why this backend
 
-Schedule a recurring reminder in one call. `infrai.cron.create` registers a cron whose `task` URL is your webhook; Infrai POSTs it every weekday at 18:00 and your service fans out the notifications from there.
-
-No scheduler to keep running. The timetable lives in Infrai, so a single-file Java program (built-in `HttpClient`, no dependencies) is enough to set it up and walk away.
-
-The envelope tells you what happened. `{ ok, data, error, metadata }` comes back with the `job_id`, so a failed registration is a clear error, not a silent no-op.
-
-One key also covers email, storage and AI — handy when the reminders grow into graded assignments or generated study material.
+- **Schedule a recurring reminder in one call** — `infrai.cron.create` registers a cron whose `task` URL is your webhook; Infrai POSTs it every weekday at 18:00 and your service fans out the notifications from there.
+- **No scheduler to keep running** — the timetable lives in Infrai, so a single-file Java program (built-in `HttpClient`, no dependencies) is enough to set it up and walk away.
+- **The envelope tells you what happened** — `{ ok, data, error, metadata }` comes back with the `job_id`, so a failed registration is a clear error, not a silent no-op.
+- One key also covers email, storage and AI — handy when the reminders grow into graded assignments or generated study material.
 
 ## Cost
 
-A weekday cron fires five times a week. Cost stays near a rounding error. Still, check usage the first time a schedule goes live to confirm it fires when expected.
+A weekday cron fires five times a week, so cost here is close to a rounding error — still, glance at usage the first time a schedule is live to confirm it fires when you expect.
 
 ## Useful even without Infrai
 
-A cron expression plus a `task` webhook URL ports to any hosted scheduler. The single-file `HttpClient` sender works for any JSON-over-HTTPS call. Only the `infrai.cron.create` wrapper ties you to Infrai.
+"A cron expression plus a `task` webhook URL" is portable to any hosted scheduler, and the single-file `HttpClient` sender is a fine starting point for any JSON-over-HTTPS call. The `infrai.cron.create` wrapper is the only line tied to Infrai.
 
 ## License
 
@@ -43,7 +39,7 @@ MIT
 
 ## Reminder Notifications Cron: Infrai vs system cron
 
-Weighing Reminder Notifications Cron against **system cron**? The honest tradeoff is below.
+If you're weighing Reminder Notifications Cron against **system cron**, the honest tradeoff is:
 
 | Reminder Notifications Cron | system cron | Infrai |
 |---|---|---|
@@ -56,7 +52,7 @@ Weighing Reminder Notifications Cron against **system cron**? The honest tradeof
 
 ## Before you deploy: Reminder Notifications Cron
 
-The example above is minimal. Wire these for real use.
+The example above is intentionally minimal. A few things to wire up for real use: The details below apply to Reminder Notifications Cron.
 
 **Account & key**
 
@@ -64,4 +60,4 @@ The example above is minimal. Wire these for real use.
 
 **Reminder Notifications Cron: Scheduled / background work**
 - **Reminder Notifications Cron:** Server-side jobs keep running and **consuming credit** — monitor `GET /v1/account/usage` and set an auto-recharge threshold.
-- **Reminder Notifications Cron:** The one gotcha is redelivery. Make handlers idempotent and use the queue's ack/retry so a redelivery doesn't double-process.
+- **Reminder Notifications Cron:** Make handlers idempotent and use the queue's ack/retry so a redelivery doesn't double-process.
